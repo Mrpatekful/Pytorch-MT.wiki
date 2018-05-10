@@ -3,25 +3,67 @@ Besides implementing the algorithm, my secondary objective was to create an acce
 ### Structure
 
 0. Utility
-1. Components
+1. Model components
 2. Models
-3. Modules
+3. Experiment modules
 4. Experiments
 
-#### Components
 
-The lowest level building blocks of an experiment are the components. These are stable classes, which should only be extended, but not modified in the future. An example for a component is the decoder part of a sequence-to-sequence model. Components should be initialized through the configuration assembly mechanism, by declaring it in the interface.
-Although, this page contains a detailed explanation of the assembler, and the required form of the JSON configuration file
+***
+
+
+#### Model components
+
+The lowest level building blocks of an experiment are the model components. An example for a component is the decoder part of a sequence-to-sequence model. These classes should be initialized through the configuration assembly mechanism, by declaring it in the interface attribute of the user class.
+
+```python
+
+class SeqToSeq(Model){
+
+    interface = Interface(**{
+        'encoder':    (0, Encoder),
+        'decoder':    (1, Decoder)
+    })
+
+...
+
+}
+
+```
+
+By registering an `Encoder` type object, the user class declares compatibility over any element of the `Encoder` inheritance hierarchy. The example interface attribute is snipped from the SeqToSeq type model, and the corresponding JSON configuration file would look like this.
+
+
+```json
+{
+    "type": "SeqToSeq",
+    "params": {
+        "encoder":  {
+            "type": "UnidirectionalRNNEncoder",
+            "params": {
+                "hidden_size": 100,
+                "recurrent_type": "LSTM",
+                "num_layers": 3,
+                "optimizer_type": "Adam",
+                "learning_rate": 0.01
+            }
+        }
+    ...
+    }
+}
+```
+
+The `encoder` entry of the interface corresponds to the `encoder` entry in the JSON file. This way, the assembler can create the required entity, as a UnidirectionalRNNEncoder, with the given parameters. For more information [this](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/configs/README.md) page contains a detailed explanation of the assembler, and the required form of the JSON configuration file.
 
 ***
 
 #### Models
 
-Models are the second lowest 
+Models are the cores of the experiment, which will be fitted to a given task during the training phase. 
 
 ***
 
-#### Modules
+#### Experiment modules
 
 
 ***
