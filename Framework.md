@@ -49,13 +49,13 @@ By registering an `Encoder` type object, the user class declares compatibility o
 }
 ```
 
-The `encoder` entry of the interface corresponds to the `encoder` entry in the JSON file. This way, the assembler can create the required entity, as a `UnidirectionalRNNEncoder`, with the given parameters. For more information [this](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/configs/README.md) page contains a detailed explanation of the assembler, and the required form of the JSON configuration file.
+The `encoder` entry of the interface corresponds to the `encoder` entry in the JSON file. This way, the assembler can create the required entity, as a `UnidirectionalRNNEncoder`, with the given parameters. For more information this [page](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/configs/README.md) contains a detailed explanation of the assembler, and the required form of the JSON configuration file. For more information about the components, follow this [link](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/configs/README.md).
 
 ***
 
 #### Models
 
-Models are the cores of the experiment, which will be fitted to a given task during the training phase. Each experiment may contain a single or multiple instances of models, depending on the particular task. As an example the Unsupervised Machine Translation task, which I refer to in the introduction, has two different implementations in the API. Similarly to the model components, models have to be defined in the interface of it's user class.
+Models are the cores of the experiment, which will be fitted to a given task during the training phase. Each experiment may contain a single or multiple instances of models, depending on the particular task. As an example the Unsupervised Machine Translation task, which I refer to in the introduction, has two different implementations in the API. The first `DividedCurriculumTranslation` contains a single instance of a model, while `MergedCurriculumTranslation` contains a reference to the model in the previous, and the current iteration as well. Similarly to the model components, models have to be defined in the interface of it's user class.
 
 ***
 
@@ -69,3 +69,10 @@ Experiment modules are optional building blocks for an experiment. These modules
 #### Experiments
 
 Experiments represent a large scale task, which collect and handle all the required resources and models to solve a particular problem. In the current version of the API, the experiments package yield implementations of the Unsupervised Machine Translation problem. There abstract `UnsupervisedTranslation` class has two subclasses, `MergedCurriculumTranslation` and `DividedCurriculumTranslation`, which differ in the method of pre-translation. `MergedCurriculumTranslation` translates the batches 'on the fly', meaning the translation is preceded by the creation of the actual input for the translator module. In case of the `DividedCurriculumTranslation`, this step is already done in a translation phase, where the corpora is fully translated by the current translation module, so it can be fed to the model similarly to a regular supervised translation experiment.
+
+
+***
+
+
+#### Utilities
+
