@@ -53,21 +53,23 @@ By registering an `Encoder` type object, the user class declares compatibility o
 }
 ```
 
-The `encoder` entry of the interface corresponds to the `encoder` entry in the JSON file. This way, the assembler can create the required entity, as a UnidirectionalRNNEncoder, with the given parameters. For more information [this](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/configs/README.md) page contains a detailed explanation of the assembler, and the required form of the JSON configuration file.
+The `encoder` entry of the interface corresponds to the `encoder` entry in the JSON file. This way, the assembler can create the required entity, as a `UnidirectionalRNNEncoder`, with the given parameters. For more information [this](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/configs/README.md) page contains a detailed explanation of the assembler, and the required form of the JSON configuration file.
 
 ***
 
 #### Models
 
-Models are the cores of the experiment, which will be fitted to a given task during the training phase. 
+Models are the cores of the experiment, which will be fitted to a given task during the training phase. Each experiment may contain a single or multiple instances of models, depending on the particular task. As an example the Unsupervised Machine Translation task, which I refer to in the introduction, has two different implementations in the API. Similarly to the model components, models have to be defined in the interface of it's user class.
 
 ***
 
 #### Experiment modules
+
+Experiment modules are optional building blocks for an experiment. These modules handle a given model, by applying it to a smaller subtask inside an experiment. An example of such a method is auto-encoding or regular translation, which can easily be generalized to a wider range of models. The main purpose of these modules is to increase code reuse. These type of classes are not part of the configuration assembly mechanism, so they must be instantiated manually.
 
 
 ***
 
 #### Experiments
 
-##### Defining experiments
+Experiments represent a large scale task, which collect and handle all the required resources and models to solve a particular problem. In the current version of the API, the experiments package yield implementations of the Unsupervised Machine Translation problem. There are two 
