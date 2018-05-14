@@ -49,7 +49,7 @@ By registering an `Encoder` type object, the user class declares compatibility o
 }
 ```
 
-The `encoder` entry of the interface corresponds to the `encoder` entry in the JSON file. This way, the assembler can create the required entity, as a `UnidirectionalRNNEncoder`, with the given parameters. For more information this [page](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/configs/README.md) contains a detailed explanation of the assembler, and the required form of the JSON configuration file. For more information about the components, follow this [link](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/configs/README.md).
+The `encoder` entry of the interface corresponds to the `encoder` entry in the JSON file. This way, the assembler can create the required entity, as a `UnidirectionalRNNEncoder`, with the given parameters. For more information this [page](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/configs/README.md) contains a detailed explanation of the assembler, and the required form of the JSON configuration file. For more information about the components, follow this [link](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/src/components/README.md).
 
 ***
 
