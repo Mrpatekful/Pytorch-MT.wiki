@@ -24,9 +24,6 @@ class SeqToSeq(Model){
         'encoder':    (0, Encoder),
         'decoder':    (1, Decoder)
     })
-
-...
-
 }
 
 ```
@@ -48,7 +45,6 @@ By registering an `Encoder` type object, the user class declares compatibility o
                 "learning_rate": 0.01
             }
         }
-    ...
     }
 }
 ```
