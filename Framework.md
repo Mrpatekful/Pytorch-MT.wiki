@@ -88,4 +88,9 @@ DataLog({
 
 ```
 
-For convenience, the data logs that are mutual for both language, are contained separately from the ones, that can be interpreted for a given language. The above example shows the usage of the wrapper objects, that hold the logging information, such as loss, alignment weights etc. 
+For convenience, the data logs that are mutual for both language, are contained separately from the ones, that can be interpreted for a given language. The above example shows the usage of the wrapper objects, that hold the logging information, such as loss, alignment weights etc. In this particular case the `DataLog` objects has two metrics, both of them are `ScalarData` types, which can be visualized as a regular chart, where the number of epochs is the X axis, and the scalar value is Y axis. Each <Type>Data has its own defined way of visualizing their contained logs. The currently defined <Type>s are the following.
+
+1. ScalarData
+2. TextData
+3. LatentStateData
+4. AttentionData
