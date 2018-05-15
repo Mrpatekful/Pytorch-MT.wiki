@@ -77,4 +77,15 @@ There are several tools and methods for reading and preprocessing copora. Most o
 
 ### Visualization and logging
 
-The 
+The [model evaluation](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/model-evaluation.ipynb) jupyter notebook contains the visualization of experiment outputs. The `Analysis` object collects the model outputs from the provided directory, and merges them into a single object, that defines a specific way of visualizing the logged parameters. After retrieving the names of the logged parameters, it is possible to choose between train, validation, test or evaluation mode. Each mode yields different types of parameters, which are defined in the corresponding function of the experiment.
+
+```python
+
+DataLog({
+       'translation_loss':     ScalarData,
+       'auto_encoding_loss':   ScalarData,
+}
+
+```
+
+For convenience, the data logs that are mutual for both language, are contained separately from the ones, that can be interpreted for a given language. The above example shows the usage of the wrapper objects, that hold the logging information, such as loss, alignment weights etc. 
