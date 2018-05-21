@@ -3,3 +3,5 @@ Machine translation has seen great improvements in the last few years, thanks to
 ![translation visualization](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/data/img/translation.png)
 
 To help the convergence of this method, besides translation a single iteration of the algorithm contains a denoising auto-encoding step, where the model restores a sequence from its noisy version and an adversarial reguralization, which is performed by a standard, multi layer perceptron discriminator. Since the model tries to learn a mapping between the languages in both directions, it might improve the performance of the translation, if the encoded sequences were in the same latent space. This behavior is forced onto the model by the reguralization (discriminator), which tries to determine the source language of the encoded latent vector. 
+
+![method visualization](https://github.com/Mrpatekful/nmt-BMEVIAUAL01/blob/master/data/img/unsupervised.png)
